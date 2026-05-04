@@ -1,0 +1,9 @@
+{
+  "name": "Coach 70.3 Valdivia",
+  "short_name": "Coach 70.3",
+  "start_url": "/triathlon-dashboard/",
+  "display": "standalone",
+  "background_color": "#0f0f13",
+  "theme_color": "#1a1a24",
+  "icons": []
+}

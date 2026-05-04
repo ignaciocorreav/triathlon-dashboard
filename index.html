@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coach 70.3">
+<title>Coach 70.3 — 4 May 2026</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  :root {
+    --bg: #0f0f13;
+    --card: #1a1a24;
+    --card2: #22222f;
+    --border: #2e2e3e;
+    --text: #f0f0f5;
+    --muted: #888899;
+    --green: #4ade80;
+    --yellow: #facc15;
+    --orange: #f97316;
+    --red: #ef4444;
+    --accent: #818cf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+    min-height: 100vh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { font-size: 12px; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+  .date { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .status-pill {
+    display: flex; align-items: center; gap: 6px;
+    background: color-mix(in srgb, #f97316 15%, transparent);
+    border: 1px solid color-mix(in srgb, #f97316 40%, transparent);
+    border-radius: 20px; padding: 4px 12px;
+    font-size: 12px; font-weight: 600; color: #f97316;
+  }
+  .content { padding: 16px; display: flex; flex-direction: column; gap: 12px; max-width: 480px; margin: 0 auto; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .card-title {
+    font-size: 11px; color: var(--muted); letter-spacing: 1.5px;
+    text-transform: uppercase; font-weight: 600; margin-bottom: 12px;
+  }
+  .metrics-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .metric-box {
+    background: var(--card2);
+    border-radius: 12px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .metric-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .metric-value { font-size: 26px; font-weight: 700; line-height: 1; }
+  .metric-unit { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .metric-sub { font-size: 10px; color: var(--muted); margin-top: 4px; }
+  .spark-section { margin-top: 12px; }
+  .spark-label { font-size: 10px; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .spark-wrap { margin-bottom: 10px; }
+  .session-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+  .session-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .badge-adj {
+    font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+    background: color-mix(in srgb, var(--orange) 20%, transparent);
+    border: 1px solid color-mix(in srgb, var(--orange) 40%, transparent);
+    color: var(--orange);
+  }
+  .badge-ok {
+    font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+    background: color-mix(in srgb, var(--green) 20%, transparent);
+    border: 1px solid color-mix(in srgb, var(--green) 40%, transparent);
+    color: var(--green);
+  }
+  .session-name { font-size: 17px; font-weight: 700; line-height: 1.3; }
+  .session-reason { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .rules-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+  .rules-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .rules-list li { font-size: 13px; line-height: 1.4; }
+  .all-clear { font-size: 13px; color: var(--green); }
+  .garmin-status {
+    display: inline-block; margin-top: 8px;
+    font-size: 11px; color: var(--muted);
+    background: var(--card2); border-radius: 8px; padding: 4px 10px;
+  }
+  .data-note { font-size: 11px; color: var(--muted); background: var(--card2); border-radius: 8px; padding: 8px 12px; line-height: 1.4; }
+  .footer { text-align: center; padding: 20px; font-size: 11px; color: var(--muted); }
+  .divider { height: 1px; background: var(--border); margin: 4px 0; }
+  .hrv-detail { display: flex; justify-content: space-between; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .hrv-detail span { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .hrv-detail .val { font-size: 14px; font-weight: 600; color: var(--text); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="brand">🏃 Coach 70.3 Valdivia</div>
+      <div class="date">4 May 2026</div>
+    </div>
+    <div class="status-pill">⚠ Sesión ajustada</div>
+  </div>
+</div>
+
+<div class="content">
+
+  <p class="data-note">⚡ API pull (localhost:5001) no disponible — datos de May 3 (más recientes en archivo)</p>
+
+  <!-- Métricas del día -->
+  <div class="card">
+    <div class="card-title">Estado fisiológico</div>
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <div class="metric-label">HRV</div>
+        <div class="metric-value" style="color:#ef4444">37</div>
+        <div class="metric-unit">ms</div>
+        <div class="metric-sub">base 56</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">RHR</div>
+        <div class="metric-value" style="color:#facc15">58</div>
+        <div class="metric-unit">bpm</div>
+        <div class="metric-sub">base 55</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Sleep</div>
+        <div class="metric-value" style="color:#ef4444">39</div>
+        <div class="metric-unit">score</div>
+        <div class="metric-sub">4.1h</div>
+      </div>
+    </div>
+    <div class="hrv-detail"><span><div class="val">18.7 ms</div>desv. baseline</span><span><div class="val">4.9 σ</div>desv. estándar</span><span><div class="val">UNBALANCED</div>Garmin status</span></div>
+  </div>
+
+  <!-- Sesión mañana -->
+  <div class="session-card">
+    <div class="session-header">
+      <div class="card-title" style="margin-bottom:0">Mañana</div>
+      <span class="badge-adj">Ajustada</span>
+    </div>
+    <div class="session-name">Descanso o caminata Z1 ≤ 30 min</div>
+    <div class="session-reason">Regla interna semana-01: HRV 37 ms < 48 ms → reemplazar sesión</div>
+  </div>
+
+  <!-- Reglas -->
+  <div class="rules-card">
+    <div class="card-title">Reglas de no-negociación</div>
+    <ul class="rules-list"><li>🟠 Regla plan semana: HRV 37 ms &lt; 48 ms</li></ul>
+    <div class="garmin-status">Garmin: UNBALANCED (STRAINED)</div>
+  </div>
+
+  <!-- Tendencia 7 días -->
+  <div class="card">
+    <div class="card-title">Últimos 7 días</div>
+    <div class="spark-wrap">
+      <div class="spark-label"><span>HRV (ms)</span><span style="color:#ef4444">37</span></div>
+      <svg viewBox="0 0 220 48" width="100%" height="48" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="18" width="28" height="30" rx="3" fill="#4ade80" opacity="0.85"/><rect x="32" y="12" width="28" height="36" rx="3" fill="#4ade80" opacity="0.85"/><rect x="64" y="13" width="28" height="35" rx="3" fill="#4ade80" opacity="0.85"/><rect x="96" y="22" width="28" height="26" rx="3" fill="#facc15" opacity="0.85"/><rect x="128" y="21" width="28" height="27" rx="3" fill="#facc15" opacity="0.85"/><rect x="160" y="31" width="28" height="17" rx="3" fill="#ef4444" opacity="0.85"/><rect x="192" y="15" width="28" height="33" rx="3" fill="#4ade80" opacity="0.85"/></svg>
+    </div>
+    <div class="divider"></div>
+    <div class="spark-wrap" style="margin-top:10px">
+      <div class="spark-label"><span>Sleep score</span><span style="color:#ef4444">39</span></div>
+      <svg viewBox="0 0 220 48" width="100%" height="48" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="10" width="28" height="38" rx="3" fill="#4ade80" opacity="0.85"/><rect x="32" y="5" width="28" height="43" rx="3" fill="#4ade80" opacity="0.85"/><rect x="64" y="4" width="28" height="44" rx="3" fill="#4ade80" opacity="0.85"/><rect x="96" y="9" width="28" height="39" rx="3" fill="#4ade80" opacity="0.85"/><rect x="128" y="6" width="28" height="42" rx="3" fill="#4ade80" opacity="0.85"/><rect x="160" y="30" width="28" height="18" rx="3" fill="#ef4444" opacity="0.85"/><rect x="192" y="1" width="28" height="47" rx="3" fill="#4ade80" opacity="0.85"/></svg>
+    </div>
+    <div class="divider"></div>
+    <div class="spark-wrap" style="margin-top:10px">
+      <div class="spark-label"><span>RHR (bpm)</span><span style="color:#facc15">58</span></div>
+      <svg viewBox="0 0 220 48" width="100%" height="48" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="15" width="28" height="33" rx="3" fill="#4ade80" opacity="0.85"/><rect x="32" y="17" width="28" height="31" rx="3" fill="#4ade80" opacity="0.85"/><rect x="64" y="20" width="28" height="28" rx="3" fill="#4ade80" opacity="0.85"/><rect x="96" y="14" width="28" height="34" rx="3" fill="#4ade80" opacity="0.85"/><rect x="128" y="16" width="28" height="32" rx="3" fill="#4ade80" opacity="0.85"/><rect x="160" y="16" width="28" height="32" rx="3" fill="#4ade80" opacity="0.85"/><rect x="192" y="18" width="28" height="30" rx="3" fill="#4ade80" opacity="0.85"/></svg>
+    </div>
+    <div style="display:flex; justify-content:space-between; margin-top:6px">
+      <span style="font-size:9px;color:var(--muted)">04-28</span><span style="font-size:9px;color:var(--muted)">04-29</span><span style="font-size:9px;color:var(--muted)">04-30</span><span style="font-size:9px;color:var(--muted)">05-01</span><span style="font-size:9px;color:var(--muted)">05-02</span><span style="font-size:9px;color:var(--muted)">05-03</span><span style="font-size:9px;color:var(--muted)">05-04</span>
+    </div>
+  </div>
+
+  <div class="footer">IRONMAN 70.3 Valdivia — 29 nov 2026<br>Actualizado 4 May 2026</div>
+
+</div>
+</body>
+</html>
